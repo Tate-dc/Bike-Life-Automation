@@ -12,7 +12,15 @@ export default {
 
   async execute(client) {
     try {
-      client.user.setPresence(config.bot.presence);
+client.user.setPresence({
+  activities: [
+    {
+      name: '/help | BL Automation',
+      type: 0
+    }
+  ],
+  status: 'online'
+});
 
       startupLog(`Ready! Logged in as ${client.user.tag}`);
       startupLog(`Serving ${client.guilds.cache.size} guild(s)`);
