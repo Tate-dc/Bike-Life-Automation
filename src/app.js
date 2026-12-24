@@ -1,5 +1,5 @@
 ﻿import 'dotenv/config';
-import { Client, Collection, GatewayIntentBits } from 'discord.js';
+import { Client, Collection, GatewayIntentBits, ActivityType } from 'discord.js';
 import { REST } from '@discordjs/rest';
 import express from 'express';
 import cron from 'node-cron';
@@ -86,8 +86,15 @@ class TitanBot extends Client {
 
       initializeMusic(this);
       
-      startupLog('Logging into Discord...');
-      await this.login(this.config.bot.token);
+startupLog('Logging into Discord...');
+
+this.once('ready', () => {
+    this.user.setActivity('/help | BL Automation', {
+        type: ActivityType.Playing
+    });
+});
+
+await this.login(this.config.bot.token);
       startupLog('Discord login successful');
       
       startupLog('Registering slash commands globally...');
